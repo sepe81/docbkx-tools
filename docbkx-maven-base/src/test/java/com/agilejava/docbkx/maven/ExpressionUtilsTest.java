@@ -22,7 +22,9 @@ package com.agilejava.docbkx.maven;
 import java.util.Map;
 import java.util.Properties;
 
-import junit.framework.TestCase;
+import org.junit.Test;
+
+import static org.junit.Assert.*;
 
 /**
  * DOCUMENT ME!
@@ -30,10 +32,11 @@ import junit.framework.TestCase;
  * @author $author$
  * @version $Revision$
  */
-public class ExpressionUtilsTest extends TestCase {
+public class ExpressionUtilsTest {
   /**
    * DOCUMENT ME!
    */
+  @Test
   public void testCreateTreeTest() {
     Properties properties = new Properties();
     properties.setProperty("foo.1", "bar");

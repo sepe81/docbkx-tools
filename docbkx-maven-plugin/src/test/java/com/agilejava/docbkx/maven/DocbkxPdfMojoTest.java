@@ -29,25 +29,33 @@ import org.apache.fop.apps.FopFactory;
 
 import org.apache.maven.plugin.MojoExecutionException;
 
-import org.codehaus.plexus.PlexusTestCase;
+import org.junit.Before;
+import org.junit.Test;
 
 import com.agilejava.docbkx.maven.DocbkxPdfMojo;
+
+import static org.junit.Assert.*;
 
 /**
  * Tests for {@link AbstractFoMojo#createFopFactory()} and the inline FOP
  * configuration builder.
  */
-public class DocbkxPdfMojoTest extends PlexusTestCase {
+public class DocbkxPdfMojoTest {
   DocbkxPdfMojo mojo;
 
-  public void setUp() throws Exception {
-    super.setUp();
+  private static String getBasedir() {
+    return System.getProperty("basedir", System.getProperty("user.dir"));
+  }
+
+  @Before
+  public void setUp() {
     mojo = new DocbkxPdfMojo();
   }
 
   /**
    * Default (inline template) config should produce a FopFactory without error.
    */
+  @Test
   public void testCreateFopFactoryDefault() throws MojoExecutionException {
     FopFactory factory = mojo.createFopFactory();
     assertNotNull("createFopFactory() should return a non-null FopFactory", factory);
@@ -56,6 +64,7 @@ public class DocbkxPdfMojoTest extends PlexusTestCase {
   /**
    * Invalid external config file should throw MojoExecutionException.
    */
+  @Test
   public void testCreateFopFactoryInvalidFile() {
     mojo.externalFOPConfiguration = new File("/doesnotexist/fop.xconf");
     try {
@@ -69,8 +78,9 @@ public class DocbkxPdfMojoTest extends PlexusTestCase {
   /**
    * Valid external config file should produce a FopFactory without error.
    */
+  @Test
   public void testCreateFopFactoryValidFile() throws MojoExecutionException {
-    mojo.externalFOPConfiguration = new File(PlexusTestCase.getBasedir(), "src/test/resources/fop.xconf");
+    mojo.externalFOPConfiguration = new File(getBasedir(), "src/test/resources/fop.xconf");
     FopFactory factory = mojo.createFopFactory();
     assertNotNull("createFopFactory() with valid file should return a non-null FopFactory", factory);
   }
@@ -79,6 +89,7 @@ public class DocbkxPdfMojoTest extends PlexusTestCase {
    * When no resolutions are set, the generated inline config must not contain
    * stray {@code <target-resolution>} / {@code <source-resolution>} elements.
    */
+  @Test
   public void testBuildInlineConfigDefaultsOmitResolutions() throws Exception {
     String xml = mojo.buildInlineConfig();
     assertNotNull("buildInlineConfig() must not return null", xml);
@@ -95,6 +106,7 @@ public class DocbkxPdfMojoTest extends PlexusTestCase {
    * the values into the generated inline FOP configuration XML. This guards
    * against a silent regression where mojo parameters stop reaching FOP.
    */
+  @Test
   public void testBuildInlineConfigPropagatesResolutions() throws Exception {
     mojo.targetResolution = 600;
     mojo.sourceResolution = 150;
@@ -114,6 +126,7 @@ public class DocbkxPdfMojoTest extends PlexusTestCase {
    * relative {@code <fo:external-graphic src="..."/>} URIs against
    * the source XML directory.
    */
+  @Test
   public void testCreateFopFactoryAppliesBaseUrl() throws Exception {
     assertResolvesAgainstBaseUrl();
   }
@@ -122,8 +135,9 @@ public class DocbkxPdfMojoTest extends PlexusTestCase {
    * The external-config branch must apply {@link AbstractFoMojo#baseUrl} as well
    * when the configuration file does not declare its own {@code <base>} element.
    */
+  @Test
   public void testCreateFopFactoryExternalConfigAppliesBaseUrl() throws Exception {
-    mojo.externalFOPConfiguration = new File(PlexusTestCase.getBasedir(), "src/test/resources/fop-no-base.xconf");
+    mojo.externalFOPConfiguration = new File(getBasedir(), "src/test/resources/fop-no-base.xconf");
     assertResolvesAgainstBaseUrl();
   }
 
@@ -162,6 +176,7 @@ public class DocbkxPdfMojoTest extends PlexusTestCase {
    * The log4j level names accepted by {@code fopLogLevel} must map to the matching
    * java.util.logging levels; unknown names fall back to WARNING.
    */
+  @Test
   public void testToJulLevel() {
     assertEquals(java.util.logging.Level.OFF, AbstractFoMojo.toJulLevel("OFF"));
     assertEquals(java.util.logging.Level.SEVERE, AbstractFoMojo.toJulLevel("FATAL"));

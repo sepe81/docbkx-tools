@@ -31,7 +31,9 @@ import javax.servlet.jsp.el.VariableResolver;
 
 import org.apache.commons.el.ExpressionEvaluatorImpl;
 
-import junit.framework.TestCase;
+import org.junit.Test;
+
+import static org.junit.Assert.*;
 
 /**
  * DOCUMENT ME!
@@ -39,12 +41,13 @@ import junit.framework.TestCase;
  * @author $author$
  * @version $Revision$
  */
-public class ExpressionEvaluatorTest extends TestCase {
+public class ExpressionEvaluatorTest {
   /**
    * DOCUMENT ME!
    *
    * @throws ELException DOCUMENT ME!
    */
+  @Test
   public void testEvaluator() throws ELException {
     ExpressionEvaluator evaluator = new ExpressionEvaluatorImpl();
     final Map foo = new HashMap();

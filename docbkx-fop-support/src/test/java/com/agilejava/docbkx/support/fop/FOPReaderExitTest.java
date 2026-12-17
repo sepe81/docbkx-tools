@@ -25,21 +25,25 @@ import java.security.Permission;
 
 import org.apache.fop.fonts.apps.TTFReader;
 
-import org.codehaus.plexus.PlexusTestCase;
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+import static org.junit.Assert.*;
 
 /**
  * DOCUMENT ME!
  *
  * @author Cedric Pronzato
  */
-public class FOPReaderExitTest extends PlexusTestCase {
+public class FOPReaderExitTest {
   /**
    * DOCUMENT ME!
    *
    * @throws Exception DOCUMENT ME!
    */
-  protected void setUp() throws Exception {
-    super.setUp();
+  @Before
+  public void setUp() throws Exception {
     System.setSecurityManager(new NoExitSecurityManager());
   }
 
@@ -48,9 +52,9 @@ public class FOPReaderExitTest extends PlexusTestCase {
    *
    * @throws Exception DOCUMENT ME!
    */
-  protected void tearDown() throws Exception {
+  @After
+  public void tearDown() throws Exception {
     System.setSecurityManager(null); // or save and restore original
-    super.tearDown();
   }
 
   /**
@@ -59,9 +63,9 @@ public class FOPReaderExitTest extends PlexusTestCase {
    * @param mojo DOCUMENT ME!
    */
   public void initMojoDefault(FontmetricsMojo mojo) {
-    mojo.sourceDirectory = new File(PlexusTestCase.getBasedir(), "src/test/resources/fontsko/");
+    mojo.sourceDirectory = new File(FopTestSupport.getBasedir(), "src/test/resources/fontsko/");
     assertTrue("Default sourceDirectory should be valid", mojo.sourceDirectory.isDirectory());
-    mojo.targetDirectory = new File(PlexusTestCase.getBasedir(), "target/test/fontsko/");
+    mojo.targetDirectory = new File(FopTestSupport.getBasedir(), "target/test/fontsko/");
     mojo.targetDirectory.mkdirs();
   }
 
@@ -70,9 +74,10 @@ public class FOPReaderExitTest extends PlexusTestCase {
    *
    * @throws Exception DOCUMENT ME!
    */
+  @Test
   public void testFopExistsOnInvalidFont() throws Exception {
-    File font = new File(PlexusTestCase.getBasedir(), "src/test/resources/fontsko/test.ttf");
-    File metrics = new File(PlexusTestCase.getBasedir(), "target/test/fontsko/test-metrics.xml");
+    File font = new File(FopTestSupport.getBasedir(), "src/test/resources/fontsko/test.ttf");
+    File metrics = new File(FopTestSupport.getBasedir(), "target/test/fontsko/test-metrics.xml");
     metrics.getParentFile().mkdirs();
 
     try {
@@ -88,6 +93,7 @@ public class FOPReaderExitTest extends PlexusTestCase {
    *
    * @throws Exception DOCUMENT ME!
    */
+  @Test
   public void testFontmetricsMojoOnInvalidFont() throws Exception {
     FontmetricsMojo mojo = new FontmetricsMojo();
     initMojoDefault(mojo);
@@ -107,6 +113,7 @@ public class FOPReaderExitTest extends PlexusTestCase {
    *
    * @throws Exception DOCUMENT ME!
    */
+  @Test
   public void testExit() throws Exception {
     try {
       System.exit(42);

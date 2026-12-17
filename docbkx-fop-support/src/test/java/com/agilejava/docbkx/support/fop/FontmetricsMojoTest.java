@@ -21,23 +21,25 @@ package com.agilejava.docbkx.support.fop;
 
 import java.io.File;
 
-import org.codehaus.plexus.PlexusTestCase;
+import org.junit.Test;
+
+import static org.junit.Assert.*;
 
 /**
  * DOCUMENT ME!
  *
  * @author Cedric Pronzato
  */
-public class FontmetricsMojoTest extends PlexusTestCase {
+public class FontmetricsMojoTest {
   /**
    * DOCUMENT ME!
    *
    * @param mojo DOCUMENT ME!
    */
   public void initMojoDefault(FontmetricsMojo mojo) {
-    mojo.sourceDirectory = new File(PlexusTestCase.getBasedir(), "src/test/resources/fonts/");
+    mojo.sourceDirectory = new File(FopTestSupport.getBasedir(), "src/test/resources/fonts/");
     assertTrue("Default sourceDirectory should be valid", mojo.sourceDirectory.isDirectory());
-    mojo.targetDirectory = new File(PlexusTestCase.getBasedir(), "target/test/fonts/");
+    mojo.targetDirectory = new File(FopTestSupport.getBasedir(), "target/test/fonts/");
     mojo.targetDirectory.mkdirs();
   }
 
@@ -59,6 +61,7 @@ public class FontmetricsMojoTest extends PlexusTestCase {
    *
    * @throws Exception DOCUMENT ME!
    */
+  @Test
   public void testFontmetricsGen() throws Exception {
     FontmetricsMojo mojo = new FontmetricsMojo();
     initMojoDefault(mojo);
@@ -72,10 +75,11 @@ public class FontmetricsMojoTest extends PlexusTestCase {
    *
    * @throws Exception DOCUMENT ME!
    */
+  @Test
   public void testFontmetricsGenSpaceDir() throws Exception {
     FontmetricsMojo mojo = new FontmetricsMojo();
     initMojoDefault(mojo);
-    mojo.targetDirectory = new File(PlexusTestCase.getBasedir(), "target/test/fon ts/");
+    mojo.targetDirectory = new File(FopTestSupport.getBasedir(), "target/test/fon ts/");
     mojo.targetDirectory.mkdirs();
     mojo.execute();
 
